@@ -3,6 +3,7 @@ mod diagnostics;
 mod firmware_build;
 mod flash;
 mod host_ides;
+mod net_fetch;
 mod open_paths;
 mod ota;
 mod pc_agent;
@@ -25,6 +26,7 @@ use flash::{flash_write_firmware, get_esptool_info, read_open_file};
 use host_ides::{
     install_platformio_vscode_extension, open_host_ide_download, start_winget_install,
 };
+use net_fetch::fetch_url_text;
 use open_paths::{enqueue_open_args, enqueue_open_paths, take_pending_open_paths, PendingOpenPaths};
 use tools::{
     export_and_open_arduino_ide, get_external_tools_status, get_tool_path_overrides,
@@ -84,6 +86,7 @@ pub fn run() {
             set_tool_path_overrides,
             open_path_in_os,
             open_external_url,
+            fetch_url_text,
             export_and_open_arduino_ide,
             open_wokwi_simulator,
             start_winget_install,
